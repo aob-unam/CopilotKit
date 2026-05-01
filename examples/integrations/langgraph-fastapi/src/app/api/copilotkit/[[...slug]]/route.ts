@@ -1,23 +1,39 @@
 import {
   CopilotRuntime,
-  InMemoryAgentRunner,
   createCopilotEndpoint,
+  InMemoryAgentRunner,
 } from "@copilotkit/runtime/v2";
-import { LangGraphHttpAgent } from "@copilotkit/runtime/langgraph";
 import { handle } from "hono/vercel";
+import { LangGraphHttpAgent } from "@copilotkit/runtime/langgraph";
 
-// 1. Create the CopilotRuntime instance and utilize the LangGraph AG-UI
-//    integration to setup the connection.
-const runtime = new CopilotRuntime({
-  agents: {
-    sample_agent: new LangGraphHttpAgent({
-      url: process.env.AGENT_URL || "http://localhost:8123",
-    }),
-  },
-  runner: new InMemoryAgentRunner(),
+// FastAPI-specific: the agent runs under uvicorn + ag-ui-langgraph, which
+// speaks AG-UI directly. We talk to it via HttpAgent, not LangGraphAgent
+// (LangGraphAgent targets the LangGraph Platform / langgraph-cli dev
+// surface, which is a different protocol). Everything else — runtime
+// config, v2 endpoint wiring, MCP apps, openGenerativeUI, a2ui — mirrors
+// the reference demo.
+const defaultAgent = new LangGraphHttpAgent({
+  url: `${process.env.AGENT_URL || "http://localhost:8123"}/`,
 });
 
-// 2. Build a Next.js API route that handles the CopilotKit runtime requests.
+const runtime = new CopilotRuntime({
+  agents: { default: defaultAgent },
+  runner: new InMemoryAgentRunner(),
+  openGenerativeUI: true,
+  a2ui: {
+    injectA2UITool: false,
+  },
+  mcpApps: {
+    servers: [
+      {
+        type: "http",
+        url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com",
+        serverId: "example_mcp_app",
+      },
+    ],
+  },
+});
+
 const app = createCopilotEndpoint({
   runtime,
   basePath: "/api/copilotkit",
