@@ -33,6 +33,13 @@ function DemoContent() {
         title: "Complex plan",
         message: "Please plan a pasta dish in 10 steps.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
+      },
     ],
     available: "always",
   });

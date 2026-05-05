@@ -50,6 +50,9 @@ function Chat() {
   // adaptation of the LangGraph `resolve(...)` callback.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -59,6 +62,10 @@ function Chat() {
       {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+      },
+      {
+        title: "Pause and pick",
+        message: "request the gen-ui interrupt",
       },
     ],
     available: "always",

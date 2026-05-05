@@ -55,6 +55,13 @@ function Chat() {
         message:
           "Open Excalidraw and sketch a system diagram with a client, server, and database.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Excalidraw",
+        message: "draw an excalidraw diagram of a router with two switches",
+      },
     ],
     available: "always",
   });

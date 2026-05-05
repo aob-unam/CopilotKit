@@ -41,6 +41,14 @@ function DemoContent() {
         message:
           "Draft and critique a LinkedIn post announcing CopilotKit 2.0.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Research draft",
+        message:
+        "Research the benefits of remote work and draft a one-paragraph summary",
+      },
     ],
     available: "always",
   });

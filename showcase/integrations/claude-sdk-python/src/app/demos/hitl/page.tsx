@@ -23,6 +23,7 @@ export default function HitlDemo() {
 }
 
 function DemoContent() {
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -33,9 +34,15 @@ function DemoContent() {
         title: "Complex plan",
         message: "Please plan a pasta dish in 10 steps.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   useLangGraphInterrupt({
     render: ({ event, resolve }) => (

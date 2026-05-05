@@ -30,6 +30,13 @@ function Chat() {
     suggestions: [
       { title: "Write a sonnet", message: "Write a short sonnet about AI." },
       { title: "Tell me a joke", message: "Tell me a short joke." },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Slot wiring",
+        message: "verify chat slots are wired",
+      },
     ],
     available: "always",
   });

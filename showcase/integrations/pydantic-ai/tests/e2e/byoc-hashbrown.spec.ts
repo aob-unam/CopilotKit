@@ -5,13 +5,19 @@ test.describe("BYOC Hashbrown", () => {
     await page.goto("/demos/byoc-hashbrown");
   });
 
-  test("page loads with header, composer, and suggestion pills", async ({
-    page,
-  }) => {
+  test("page loads with header and composer", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "BYOC: Hashbrown" }),
     ).toBeVisible();
     await expect(page.getByPlaceholder("Type a message")).toBeVisible();
-    await expect(page.getByText("Sales dashboard").first()).toBeVisible();
+  });
+
+  test("canonical suggestion pill fires the feature", async ({ page }) => {
+    const pill = page.getByRole("button", { name: /Sales overview/i }).first();
+    await expect(pill).toBeVisible({ timeout: 30_000 });
+    await pill.click();
+    await expect(
+      page.locator('[data-testid="metric-card"]').first(),
+    ).toBeVisible({ timeout: 60_000 });
   });
 });

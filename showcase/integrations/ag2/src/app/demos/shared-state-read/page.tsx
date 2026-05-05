@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
+  CopilotKit,
   CopilotSidebar,
   useAgent,
   UseAgentUpdate,
@@ -111,6 +111,13 @@ function Recipe() {
       {
         title: "Suggest variations",
         message: "Suggest some creative variations of this recipe.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Italian pasta",
+        message: "compose an italian pasta recipe with seasonal greens",
       },
     ],
     available: "always",

@@ -49,6 +49,11 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion-pill
+  // Single canonical e2e pill — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+  // in showcase/aimock/d5-all.json so the local stack renders
+  // deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -68,6 +73,10 @@ function Chat() {
         title: "Status report",
         message:
           "Give me a status report on system health — API, database, and background workers.",
+      },
+      {
+        title: "Show card",
+        message: "render the declarative card",
       },
     ],
     available: "always",

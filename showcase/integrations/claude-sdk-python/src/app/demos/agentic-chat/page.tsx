@@ -81,6 +81,11 @@ function Chat() {
         title: "Generate sonnet",
         message: "Write a short sonnet about AI.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Goldfish name",
+        message: "good name for a goldfish",
+      },
     ],
     available: "always",
   });

@@ -112,6 +112,11 @@ function Recipe() {
         title: "Suggest variations",
         message: "Suggest some creative variations of this recipe.",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      {
+        title: "Italian pasta",
+        message: "compose an italian pasta recipe with seasonal greens",
+      },
     ],
     available: "always",
   });

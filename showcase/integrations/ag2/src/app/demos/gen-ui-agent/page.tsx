@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useAgent,
   UseAgentUpdate,
   useConfigureSuggestions,
@@ -41,6 +41,13 @@ function Chat() {
       {
         title: "Complex plan",
         message: "Please build a plan to make pizza in 10 steps.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Launch outline",
+        message: "lay out a five-stage launch outline for our beta product",
       },
     ],
     available: "always",

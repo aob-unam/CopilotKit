@@ -46,8 +46,19 @@ export default function OpenGenUiAdvancedDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion-pill
+  // Single canonical e2e pill — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+  // in showcase/aimock/d5-all.json so the local stack renders
+  // deterministically without a real LLM call.
   useConfigureSuggestions({
-    suggestions: openGenUiSuggestions,
+    suggestions: [
+      ...openGenUiSuggestions,
+      {
+        title: "Advanced flow",
+        message: "continue the advanced gen-ui flow",
+      },
+    ],
     available: "always",
   });
 

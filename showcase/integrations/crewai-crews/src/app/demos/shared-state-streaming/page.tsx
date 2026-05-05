@@ -27,8 +27,18 @@ function DemoContent() {
   //   useConfigureSuggestions({ suggestions: [{ title, message }] })
   //   useInterrupt({ render: ({ event, resolve }) => <Component /> })
 
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
-    suggestions: [{ title: "Get started", message: "Hello! What can you do?" }],
+    suggestions: [
+      { title: "Get started", message: "Hello! What can you do?" },
+      {
+        title: "Stream counter",
+        message: "stream the counter to 5",
+      },
+    ],
+    available: "always",
   });
 
   return (

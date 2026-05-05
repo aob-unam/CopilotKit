@@ -81,6 +81,11 @@ function Chat() {
         title: "Generate sonnet",
         message: "Write a short sonnet about AI.",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      {
+        title: "Goldfish name",
+        message: "good name for a goldfish",
+      },
     ],
     available: "always",
   });

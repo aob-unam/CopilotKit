@@ -62,6 +62,13 @@ function Chat() {
         title: "Roll a d20",
         message: "Roll a 20-sided die.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Default catchall",
+        message: "trigger the default catchall renderer for an unmapped tool",
+      },
     ],
     available: "always",
   });

@@ -63,6 +63,8 @@ function Chat() {
   );
   // @endregion[render-weather-tool]
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -77,9 +79,14 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "How's the weather in Tokyo today?",
       },
+      {
+        title: "Pie chart",
+        message: "Show me a pie chart of revenue by category",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div className="flex justify-center items-center h-full w-full">

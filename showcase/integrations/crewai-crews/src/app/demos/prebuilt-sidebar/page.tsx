@@ -39,8 +39,17 @@ function MainContent() {
 }
 
 function Suggestions() {
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
-    suggestions: [{ title: "Say hi", message: "Say hi!" }],
+    suggestions: [
+      { title: "Say hi", message: "Say hi!" },
+      {
+        title: "Sidebar hello",
+        message: "hi from the sidebar test",
+      },
+    ],
     available: "always",
   });
   return null;

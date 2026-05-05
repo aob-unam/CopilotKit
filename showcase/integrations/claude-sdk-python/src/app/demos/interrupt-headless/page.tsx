@@ -60,6 +60,7 @@ function Layout() {
   // or cancels from the external popup.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -70,9 +71,15 @@ function Layout() {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Headless interrupt",
+        message: "trigger the headless interrupt",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   // @region[headless-promise-primitives]
   useFrontendTool({

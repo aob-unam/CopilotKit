@@ -34,6 +34,14 @@ function DemoContent() {
         title: "Complex plan",
         message: "Please plan a pasta dish in 10 steps.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

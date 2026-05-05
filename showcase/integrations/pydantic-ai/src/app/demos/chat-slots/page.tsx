@@ -24,8 +24,10 @@ export default function ChatSlotsDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Slot wiring", message: "verify chat slots are wired" },
       { title: "Write a sonnet", message: "Write a short sonnet about AI." },
       { title: "Tell me a joke", message: "Tell me a short joke." },
     ],

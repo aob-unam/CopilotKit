@@ -28,6 +28,14 @@ function Chat() {
         message:
           "I have $5k. Should I invest in upgrading my work laptop or buying a course bundle? Reason through it.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Show reasoning",
+        message: "show your reasoning step by step",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

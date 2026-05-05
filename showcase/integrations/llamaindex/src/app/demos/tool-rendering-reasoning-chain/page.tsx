@@ -116,6 +116,8 @@ function Chat() {
     ),
   });
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -128,9 +130,14 @@ function Chat() {
         title: "Flights + destination weather",
         message: "Find flights from SFO to JFK.",
       },
+      {
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

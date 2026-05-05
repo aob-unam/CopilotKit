@@ -72,6 +72,11 @@ Accessibility:
 - Text contrast >= 4.5:1 against its background.
 - Do not rely on colour alone to distinguish series.`;
 
+// @canonical-suggestion-pill
+// Single canonical e2e pill — title + message come straight from
+// showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+// in showcase/aimock/d5-all.json so the local stack renders
+// deterministically without a real LLM call.
 const minimalSuggestions = [
   {
     title: "3D axis visualization (model airplane)",
@@ -87,6 +92,10 @@ const minimalSuggestions = [
     title: "Quicksort visualization",
     message:
       "Visualize quicksort on an array of ~10 bars of varying heights. At each step highlight the pivot in amber, elements being compared in indigo, and swapped elements in emerald; fade sorted elements to slate. Auto-advance through the sort in a loop (~600ms per step) with a caption showing the current operation.",
+  },
+  {
+    title: "Open block",
+    message: "render an open gen-ui element",
   },
 ];
 

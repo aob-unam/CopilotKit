@@ -61,8 +61,10 @@ function DemoContent() {
   });
   // @endregion[use-agent-context-call]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Recall pref", message: "recall the user preference" },
       {
         title: "Who am I?",
         message: "What do you know about me from my context?",

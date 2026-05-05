@@ -58,6 +58,7 @@ type DialogState =
 function Layout() {
   const [dialog, setDialog] = useState<DialogState>({ open: false });
 
+  // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
   useConfigureSuggestions({
     suggestions: [
       {
@@ -74,6 +75,10 @@ function Layout() {
         title: "Escalate ticket #12347",
         message:
           "Please escalate ticket #12347 to the payments team — Morgan Lee's payment is stuck.",
+      },
+      {
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
       },
     ],
     available: "always",

@@ -32,8 +32,13 @@ function Chat() {
 
   const agentState = agent.state as AgentState | undefined;
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Launch outline",
+        message: "lay out a five-stage launch outline for our beta product",
+      },
       {
         title: "Simple plan",
         message: "Please build a plan to go to mars in 5 steps.",

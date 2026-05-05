@@ -50,8 +50,10 @@ function Chat() {
   // adaptation of the LangGraph `resolve(...)` callback.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Pause and pick", message: "request the gen-ui interrupt" },
       {
         title: "Book a call with sales",
         message: "Book an intro call with the sales team to discuss pricing.",

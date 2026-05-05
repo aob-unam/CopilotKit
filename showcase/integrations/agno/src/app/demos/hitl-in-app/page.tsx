@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useFrontendTool,
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
@@ -50,6 +50,11 @@ type DialogState =
 function Layout() {
   const [dialog, setDialog] = useState<DialogState>({ open: false });
 
+  // @canonical-suggestion-pill
+  // Single canonical e2e pill — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+  // in showcase/aimock/d5-all.json so the local stack renders
+  // deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -66,6 +71,10 @@ function Layout() {
         title: "Escalate ticket #12347",
         message:
           "Please escalate ticket #12347 to the payments team — Morgan Lee's payment is stuck.",
+      },
+      {
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
       },
     ],
     available: "always",

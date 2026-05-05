@@ -63,7 +63,8 @@ function ChatBody() {
   // hashbrown-shaped output. `useConfigureSuggestions` renders pills inside
   // the CopilotChat composer; clicking a pill sends its `message` directly.
   useConfigureSuggestions({
-    suggestions: BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
+    suggestions: [
+      ...(BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
       title: s.label,
       message: s.prompt,
       // E2E testid-friendly class — Playwright targets visible text, but we
@@ -71,7 +72,16 @@ function ChatBody() {
       className: `byoc-hashbrown-suggestion-${s.label
         .toLowerCase()
         .replace(/\s+/g, "-")}`,
-    })),
+    }))),
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Sales overview",
+        message: "sketch the sales overview with quarterly bars",
+      },
+    // @endregion[canonical-e2e-suggestion]
+    ],
     available: "always",
   });
 

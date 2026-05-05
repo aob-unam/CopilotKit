@@ -62,8 +62,13 @@ function Chat() {
     },
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Pie chart",
+        message: "Show me a pie chart of revenue by category",
+      },
       {
         title: "Weather in San Francisco",
         message: "What's the weather like in San Francisco?",

@@ -66,6 +66,11 @@ function Chat() {
         message:
           "Research our top competitor and summarize their strengths and weaknesses.",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Launch outline",
+        message: "lay out a five-stage launch outline for our beta product",
+      },
     ],
     available: "always",
   });

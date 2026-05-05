@@ -53,6 +53,14 @@ function DemoContent() {
         title: "Plan a weekend",
         message: "Suggest a weekend plan based on my interests.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Weekend plan",
+        message: "build me a weekend itinerary based on saved interests",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

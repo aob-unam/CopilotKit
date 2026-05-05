@@ -187,6 +187,13 @@ function ChatBody({
         title: "Sketch a diagram",
         message: "Use Excalidraw to sketch a simple system diagram.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Custom message",
+        message: "send a sample message to populate the headless transcript",
+      },
     ],
     available: "always",
   });

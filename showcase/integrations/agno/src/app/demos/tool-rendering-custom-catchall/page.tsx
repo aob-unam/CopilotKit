@@ -4,9 +4,9 @@
 // Single branded wildcard renderer via useDefaultRenderTool.
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useDefaultRenderTool,
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
@@ -50,6 +50,11 @@ function Chat() {
   );
   // @endregion[use-default-render-tool-wildcard]
 
+  // @canonical-suggestion-pill
+  // Single canonical e2e pill — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+  // in showcase/aimock/d5-all.json so the local stack renders
+  // deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -63,6 +68,10 @@ function Chat() {
       {
         title: "Roll a d20",
         message: "Roll a 20-sided die.",
+      },
+      {
+        title: "Custom catchall",
+        message: "exercise the custom catchall renderer with an unknown tool",
       },
     ],
     available: "always",

@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useAgent,
   UseAgentUpdate,
   useConfigureSuggestions,
@@ -32,6 +32,11 @@ function DemoContent() {
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });
 
+  // @canonical-suggestion-pill
+  // Single canonical e2e pill — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+  // in showcase/aimock/d5-all.json so the local stack renders
+  // deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -48,6 +53,11 @@ function DemoContent() {
         title: "Summarize a topic",
         message:
           "Summarize the current state of reusable rockets in 1 polished paragraph, with research and critique.",
+      },
+      {
+        title: "Research draft",
+        message:
+          "Research the benefits of remote work and draft a one-paragraph summary",
       },
     ],
     available: "always",

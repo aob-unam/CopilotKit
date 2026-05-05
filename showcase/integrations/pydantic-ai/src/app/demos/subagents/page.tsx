@@ -29,8 +29,14 @@ function DemoContent() {
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Research draft",
+        message:
+          "Research the benefits of remote work and draft a one-paragraph summary",
+      },
       {
         title: "Write a blog post",
         message:

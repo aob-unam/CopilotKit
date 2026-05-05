@@ -23,6 +23,7 @@ export default function HitlDemo() {
 }
 
 function DemoContent() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -32,6 +33,10 @@ function DemoContent() {
       {
         title: "Complex plan",
         message: "Please plan a pasta dish in 10 steps.",
+      },
+      {
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
       },
     ],
     available: "always",

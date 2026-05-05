@@ -126,7 +126,14 @@ export default function BeautifulChatPage() {
 
 function Chat() {
   useConfigureSuggestions({
-    suggestions: BRAND_SUGGESTIONS,
+    suggestions: [
+      ...BRAND_SUGGESTIONS,
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
+    ],
     available: "always",
   });
 

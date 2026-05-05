@@ -43,10 +43,20 @@ export default function ByocJsonRenderDemo() {
 
 function Chat() {
   useConfigureSuggestions({
-    suggestions: BYOC_JSON_RENDER_SUGGESTIONS.map((s) => ({
+    suggestions: [
+      ...(BYOC_JSON_RENDER_SUGGESTIONS.map((s) => ({
       title: s.label,
       message: s.prompt,
-    })),
+    }))),
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Marketing overview",
+        message: "outline a marketing overview with traffic breakdown",
+      },
+    // @endregion[canonical-e2e-suggestion]
+    ],
     available: "always",
   });
 

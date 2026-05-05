@@ -51,14 +51,21 @@ export default function ByocHashbrownDemoPage() {
 }
 
 function ChatBody() {
+  // @canonical-suggestion
   useConfigureSuggestions({
-    suggestions: BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
-      title: s.label,
-      message: s.prompt,
-      className: `byoc-hashbrown-suggestion-${s.label
-        .toLowerCase()
-        .replace(/\s+/g, "-")}`,
-    })),
+    suggestions: [
+      ...BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
+        title: s.label,
+        message: s.prompt,
+        className: `byoc-hashbrown-suggestion-${s.label
+          .toLowerCase()
+          .replace(/\s+/g, "-")}`,
+      })),
+      {
+        title: "Sales overview",
+        message: "sketch the sales overview with quarterly bars",
+      },
+    ],
     available: "always",
   });
 

@@ -50,6 +50,7 @@ function DemoContent() {
   // @endregion[use-agent-read]
   // @endregion[use-agent]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       { title: "Greet me", message: "Say hi and introduce yourself." },
@@ -62,9 +63,15 @@ function DemoContent() {
         title: "Plan a weekend",
         message: "Suggest a weekend plan based on my interests.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Weekend plan",
+        message: "build me a weekend itinerary based on saved interests",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   const agentState = agent.state as RWAgentState | undefined;
   const preferences = agentState?.preferences ?? INITIAL_PREFERENCES;

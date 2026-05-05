@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useRenderTool,
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
@@ -77,6 +77,13 @@ function Chat() {
       {
         title: "Weather in Tokyo",
         message: "How's the weather in Tokyo today?",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Pie chart",
+        message: "Show me a pie chart of revenue by category",
       },
     ],
     available: "always",

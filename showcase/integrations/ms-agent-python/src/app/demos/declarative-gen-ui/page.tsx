@@ -49,6 +49,9 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // @region[canonical-e2e-suggestion]
+  // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+  // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
   useConfigureSuggestions({
     suggestions: [
       {
@@ -69,9 +72,14 @@ function Chat() {
         message:
           "Give me a status report on system health — API, database, and background workers.",
       },
+      {
+        title: "Show card",
+        message: "render the declarative card",
+      },
     ],
     available: "always",
   });
+  // @endregion[canonical-e2e-suggestion]
 
   return (
     <CopilotChat agentId="declarative-gen-ui" className="h-full rounded-2xl" />

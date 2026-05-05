@@ -61,6 +61,7 @@ function DemoContent() {
   });
   // @endregion[use-agent-context-call]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -70,6 +71,10 @@ function DemoContent() {
       {
         title: "Suggest next steps",
         message: "Based on my recent activity, what should I try next?",
+      },
+      {
+        title: "Recall pref",
+        message: "recall the user preference",
       },
     ],
     available: "always",

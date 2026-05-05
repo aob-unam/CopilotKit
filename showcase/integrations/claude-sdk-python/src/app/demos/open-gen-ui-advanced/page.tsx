@@ -43,10 +43,19 @@ export default function OpenGenUiAdvancedDemo() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
   useConfigureSuggestions({
-    suggestions: openGenUiSuggestions,
+    suggestions: [
+      ...openGenUiSuggestions,
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Advanced flow",
+        message: "continue the advanced gen-ui flow",
+      },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div className="flex h-full w-full flex-col p-3">

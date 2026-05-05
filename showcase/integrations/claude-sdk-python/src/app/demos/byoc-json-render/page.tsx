@@ -38,13 +38,22 @@ export default function ByocJsonRenderDemo() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
   useConfigureSuggestions({
-    suggestions: BYOC_JSON_RENDER_SUGGESTIONS.map((s) => ({
-      title: s.label,
-      message: s.prompt,
-    })),
+    suggestions: [
+      ...BYOC_JSON_RENDER_SUGGESTIONS.map((s) => ({
+        title: s.label,
+        message: s.prompt,
+      })),
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Marketing overview",
+        message: "outline a marketing overview with traffic breakdown",
+      },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   // `messageView.assistantMessage` replaces CopilotChat's default assistant
   // bubble. The cast mirrors the pattern used in `demos/chat-slots/page.tsx`

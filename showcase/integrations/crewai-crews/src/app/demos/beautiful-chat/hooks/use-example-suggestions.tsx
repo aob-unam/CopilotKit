@@ -15,6 +15,9 @@ import showcaseConfig from "../showcase.json";
 const showcase = showcaseConfig.showcase;
 
 export const useExampleSuggestions = () => {
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -61,6 +64,10 @@ export const useExampleSuggestions = () => {
         title: "Task Manager (Shared State)",
         message:
           "Enable app mode and add three todos about learning CopilotKit: one about reading the docs, one about building a prototype, and one about exploring agent state.",
+      },
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
       },
     ],
     available: "always",

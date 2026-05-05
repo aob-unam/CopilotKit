@@ -132,8 +132,13 @@ function Chat() {
     [],
   );
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
       {
         title: "Weather + flights to Tokyo",
         message: "What's the weather in Tokyo?",

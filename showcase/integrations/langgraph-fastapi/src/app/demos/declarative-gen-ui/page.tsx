@@ -71,6 +71,8 @@ function Chat() {
         message:
           "Give me a status report on system health — API, database, and background workers.",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      { title: "Show card", message: "render the declarative card" },
     ],
     available: "always",
   });

@@ -32,6 +32,8 @@ export default function BeautifulChatDemo() {
 }
 
 function PageShell() {
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -46,9 +48,14 @@ function PageShell() {
         title: "Pep talk",
         message: "Give me a one-sentence pep talk before I ship a new feature.",
       },
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div

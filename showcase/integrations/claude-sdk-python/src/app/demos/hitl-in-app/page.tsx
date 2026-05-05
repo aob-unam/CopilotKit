@@ -54,6 +54,7 @@ type DialogState =
 function Layout() {
   const [dialog, setDialog] = useState<DialogState>({ open: false });
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -71,9 +72,15 @@ function Layout() {
         message:
           "Please escalate ticket #12347 to the payments team — Morgan Lee's payment is stuck.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   useFrontendTool({
     name: "request_user_approval",

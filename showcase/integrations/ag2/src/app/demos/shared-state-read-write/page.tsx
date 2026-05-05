@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useAgent,
   UseAgentUpdate,
   useConfigureSuggestions,
@@ -61,6 +61,13 @@ function DemoContent() {
       {
         title: "Plan a weekend",
         message: "Suggest a weekend plan based on my interests.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Weekend plan",
+        message: "build me a weekend itinerary based on saved interests",
       },
     ],
     available: "always",

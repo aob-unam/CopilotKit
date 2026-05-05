@@ -54,6 +54,13 @@ function Chat() {
         title: "Sunset theme",
         message: "Make the background a sunset-themed gradient.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Switch theme",
+        message: "switch theme to dark mode",
+      },
     ],
     available: "always",
   });

@@ -62,18 +62,27 @@ function ChatBody() {
   // Pre-seed the composer with canonical prompts that steer the agent toward
   // hashbrown-shaped output. `useConfigureSuggestions` renders pills inside
   // the CopilotChat composer; clicking a pill sends its `message` directly.
+  // @region[configure-suggestions]
   useConfigureSuggestions({
-    suggestions: BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
-      title: s.label,
-      message: s.prompt,
-      // E2E testid-friendly class — Playwright targets visible text, but we
-      // keep a class hook in case we need finer-grained selectors later.
-      className: `byoc-hashbrown-suggestion-${s.label
-        .toLowerCase()
-        .replace(/\s+/g, "-")}`,
-    })),
+    suggestions: [
+      ...BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
+        title: s.label,
+        message: s.prompt,
+        // E2E testid-friendly class — Playwright targets visible text, but we
+        // keep a class hook in case we need finer-grained selectors later.
+        className: `byoc-hashbrown-suggestion-${s.label
+          .toLowerCase()
+          .replace(/\s+/g, "-")}`,
+      })),
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Sales overview",
+        message: "sketch the sales overview with quarterly bars",
+      },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   // Resolve the memoized HashBrownRenderMessage component from the kit
   // provider. It consumes the shared kit via context (see

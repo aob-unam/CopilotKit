@@ -42,6 +42,7 @@ function Chat() {
     render: PieChart,
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -55,6 +56,10 @@ function Chat() {
       {
         title: "Market share",
         message: "Show a pie chart of smartphone market share by brand.",
+      },
+      {
+        title: "Quarterly bars",
+        message: "render a tool-based bar chart for last quarter deliveries",
       },
     ],
     available: "always",

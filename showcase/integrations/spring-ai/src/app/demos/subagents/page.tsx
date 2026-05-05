@@ -45,6 +45,7 @@ function DemoContent() {
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -61,6 +62,11 @@ function DemoContent() {
         title: "Summarize a topic",
         message:
           "Summarize the current state of reusable rockets in 1 polished paragraph, with research and critique.",
+      },
+      {
+        title: "Research draft",
+        message:
+          "Research the benefits of remote work and draft a one-paragraph summary",
       },
     ],
     available: "always",

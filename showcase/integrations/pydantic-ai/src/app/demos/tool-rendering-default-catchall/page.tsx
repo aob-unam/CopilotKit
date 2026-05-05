@@ -36,8 +36,13 @@ function Chat() {
   useDefaultRenderTool();
   // @endregion[default-catchall-zero-config]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Default catchall",
+        message: "trigger the default catchall renderer for an unmapped tool",
+      },
       {
         title: "Weather in SF",
         message: "What's the weather in San Francisco?",

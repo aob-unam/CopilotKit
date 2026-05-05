@@ -23,8 +23,13 @@ export default function HitlDemo() {
 }
 
 function DemoContent() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
+      },
       {
         title: "Simple plan",
         message: "Please plan a trip to mars in 5 steps.",

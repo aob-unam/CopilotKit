@@ -98,8 +98,13 @@ function Recipe() {
   });
   const { copilotkit } = useCopilotKit();
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Italian pasta",
+        message: "compose an italian pasta recipe with seasonal greens",
+      },
       {
         title: "Create Italian recipe",
         message: "Create a delicious Italian pasta recipe.",

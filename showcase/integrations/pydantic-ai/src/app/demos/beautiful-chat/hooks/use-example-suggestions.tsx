@@ -15,8 +15,13 @@ import showcaseConfig from "../showcase.json";
 const showcase = showcaseConfig.showcase;
 
 export const useExampleSuggestions = () => {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
       {
         title: "Pie Chart (Controlled Generative UI)",
         message:

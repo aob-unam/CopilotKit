@@ -55,6 +55,8 @@ function Chat() {
   );
   // @endregion[use-default-render-tool-wildcard]
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -65,9 +67,14 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "What's the weather in Tokyo?",
       },
+      {
+        title: "Custom catchall",
+        message: "exercise the custom catchall renderer with an unknown tool",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

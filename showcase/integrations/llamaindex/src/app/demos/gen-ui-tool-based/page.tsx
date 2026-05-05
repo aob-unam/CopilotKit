@@ -112,6 +112,8 @@ function Chat() {
   });
   // @endregion[haiku-renderer]
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -126,9 +128,14 @@ function Chat() {
         title: "Nature haiku",
         message: "Write me a haiku about nature",
       },
+      {
+        title: "Quarterly bars",
+        message: "render a tool-based bar chart for last quarter deliveries",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div className="flex justify-center items-center h-screen w-full">

@@ -55,6 +55,7 @@ function Chat() {
   );
   // @endregion[use-default-render-tool-wildcard]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -69,9 +70,15 @@ function Chat() {
         title: "Check financial data",
         message: "Show me the latest financial data.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Custom catchall",
+        message: "exercise the custom catchall renderer with an unknown tool",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

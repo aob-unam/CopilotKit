@@ -51,6 +51,7 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
   useConfigureSuggestions({
     suggestions: [
       {
@@ -70,6 +71,10 @@ function Chat() {
         title: "Status report",
         message:
           "Give me a status report on system health — API, database, and background workers.",
+      },
+      {
+        title: "Show card",
+        message: "render the declarative card",
       },
     ],
     available: "always",

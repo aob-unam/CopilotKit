@@ -45,7 +45,11 @@ export default function OpenGenUiAdvancedDemo() {
 
 function Chat() {
   useConfigureSuggestions({
-    suggestions: openGenUiSuggestions,
+    suggestions: [
+      ...openGenUiSuggestions,
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      { title: "Advanced flow", message: "continue the advanced gen-ui flow" },
+    ],
     available: "always",
   });
 

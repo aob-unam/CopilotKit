@@ -32,6 +32,7 @@ function Chat() {
 
   const agentState = agent.state as AgentState | undefined;
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -42,9 +43,15 @@ function Chat() {
         title: "Complex plan",
         message: "Please build a plan to make pizza in 10 steps.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Launch outline",
+        message: "lay out a five-stage launch outline for our beta product",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   const steps = agentState?.steps;
 

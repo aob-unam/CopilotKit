@@ -32,8 +32,13 @@ export default function HitlInChatDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Pick a slot",
+        message: "set up a quick demo call with the design folks",
+      },
       {
         title: "Book a call with sales",
         message:

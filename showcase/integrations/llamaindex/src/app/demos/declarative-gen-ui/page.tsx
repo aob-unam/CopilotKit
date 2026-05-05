@@ -43,6 +43,8 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -63,9 +65,11 @@ function Chat() {
         message:
           "Give me a status report on system health — API, database, and background workers.",
       },
+      { title: "Show card", message: "render the declarative card" },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat agentId="declarative-gen-ui" className="h-full rounded-2xl" />

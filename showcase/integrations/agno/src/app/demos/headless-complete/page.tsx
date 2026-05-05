@@ -171,6 +171,11 @@ function ChatBody({
 }) {
   useHeadlessCompleteToolRenderers();
 
+  // @canonical-suggestion-pill
+  // Single canonical e2e prompt — title + message come straight from
+  // showcase/aimock/_canonical-catalog.json. The headless-complete cell
+  // doesn't actually render suggestion pills (no <CopilotChat />), so the
+  // matching e2e test types this message into the textarea directly.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -188,6 +193,10 @@ function ChatBody({
       {
         title: "Roll some dice",
         message: "Roll a d20 and a d6 for me.",
+      },
+      {
+        title: "Custom message",
+        message: "send a sample message to populate the headless transcript",
       },
     ],
     available: "always",

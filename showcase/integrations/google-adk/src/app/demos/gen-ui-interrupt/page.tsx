@@ -60,6 +60,14 @@ function Chat() {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Pause and pick",
+        message: "request the gen-ui interrupt",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

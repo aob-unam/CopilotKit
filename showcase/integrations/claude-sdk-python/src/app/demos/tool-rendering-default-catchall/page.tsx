@@ -40,6 +40,7 @@ function Chat() {
   useDefaultRenderTool();
   // @endregion[default-catchall-zero-config]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -54,9 +55,15 @@ function Chat() {
         title: "Check financial data",
         message: "Show me the latest financial data.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Default catchall",
+        message: "trigger the default catchall renderer for an unmapped tool",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

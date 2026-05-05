@@ -131,10 +131,16 @@ export default function OpenGenUiDemo() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
-    suggestions: minimalSuggestions,
+    suggestions: [
+      ...minimalSuggestions,
+      { title: "Open block", message: "render an open gen-ui element" },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return <CopilotChat agentId="open-gen-ui" className="flex-1 rounded-2xl" />;
 }

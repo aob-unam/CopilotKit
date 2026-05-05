@@ -5,9 +5,18 @@ test.describe("BYOC json-render", () => {
     await page.goto("/demos/byoc-json-render");
   });
 
-  test("chat UI renders with suggestion pills", async ({ page }) => {
+  test("chat UI renders", async ({ page }) => {
     await expect(page.getByPlaceholder("Type a message")).toBeVisible();
-    // Suggestion pills appear as buttons once suggestions are configured.
-    await expect(page.getByText("Sales dashboard").first()).toBeVisible();
+  });
+
+  test("canonical suggestion pill fires the feature", async ({ page }) => {
+    const pill = page
+      .getByRole("button", { name: /Marketing overview/i })
+      .first();
+    await expect(pill).toBeVisible({ timeout: 30_000 });
+    await pill.click();
+    await expect(
+      page.locator('[data-testid="json-render-root"]').first(),
+    ).toBeVisible({ timeout: 60_000 });
   });
 });

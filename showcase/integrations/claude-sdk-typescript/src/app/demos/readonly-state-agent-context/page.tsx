@@ -61,6 +61,7 @@ function DemoContent() {
   });
   // @endregion[use-agent-context-call]
 
+  // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
   useConfigureSuggestions({
     suggestions: [
       {
@@ -75,6 +76,10 @@ function DemoContent() {
         title: "Plan my morning",
         message:
           "What time is it in my timezone and what should I do for the next hour?",
+      },
+      {
+        title: "Recall pref",
+        message: "recall the user preference",
       },
     ],
     available: "always",

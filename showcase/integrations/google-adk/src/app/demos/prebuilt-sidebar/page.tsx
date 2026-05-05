@@ -28,6 +28,14 @@ function DemoContent() {
         title: "Daily standup",
         message: "Help me draft a 3-bullet daily standup update.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Sidebar hello",
+        message: "hi from the sidebar test",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

@@ -61,6 +61,13 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "How's the weather in Tokyo today?",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Default catchall",
+        message: "trigger the default catchall renderer for an unmapped tool",
+      },
     ],
     available: "always",
   });

@@ -50,6 +50,8 @@ function DemoContent() {
         message:
           "Write a 2-paragraph explanation of quantum computing for a curious teenager.",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      { title: "Stream counter", message: "stream the counter to 5" },
     ],
     available: "always",
   });

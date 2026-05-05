@@ -44,8 +44,10 @@ function Chat() {
   });
   // @endregion[frontend-tool-registration]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Switch theme", message: "switch theme to dark mode" },
       {
         title: "Change background",
         message: "Change the background to a blue-to-purple gradient.",

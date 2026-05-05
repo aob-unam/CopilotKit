@@ -27,6 +27,14 @@ function DemoContent() {
         title: "Book a sync",
         message: "Book me a 30-minute sync with our designer.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

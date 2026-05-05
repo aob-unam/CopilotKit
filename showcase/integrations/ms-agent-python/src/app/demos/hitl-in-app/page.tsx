@@ -71,6 +71,9 @@ type DialogState =
 function Layout() {
   const [dialog, setDialog] = useState<DialogState>({ open: false });
 
+  // @region[canonical-e2e-suggestion]
+  // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+  // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
   useConfigureSuggestions({
     suggestions: [
       {
@@ -88,9 +91,14 @@ function Layout() {
         message:
           "Please escalate ticket #12347 to the payments team — Morgan Lee's payment is stuck.",
       },
+      {
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
+      },
     ],
     available: "always",
   });
+  // @endregion[canonical-e2e-suggestion]
 
   // @region[frontend-tool]
   // @region[frontend-tool-registration]

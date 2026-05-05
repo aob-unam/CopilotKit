@@ -135,6 +135,7 @@ function ChatBody({
 }) {
   useHeadlessCompleteToolRenderers();
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -149,9 +150,15 @@ function ChatBody({
         title: "Highlight a note",
         message: "Highlight 'meeting at 3pm' in yellow.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Custom message",
+        message: "send a sample message to populate the headless transcript",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div className="flex flex-col flex-1 min-h-0">

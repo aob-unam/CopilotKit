@@ -27,8 +27,6 @@ import {
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
 
-const AGENT_ID = "beautiful-chat";
-
 const BRAND_SUGGESTIONS = [
   {
     title: "Plan a 3-day Tokyo trip",
@@ -51,6 +49,8 @@ const BRAND_SUGGESTIONS = [
       "Draft a short, upbeat launch email announcing a new AI-powered chat feature. 3 short paragraphs max.",
   },
 ];
+
+const AGENT_ID = "beautiful-chat";
 
 export default function BeautifulChatPage() {
   return (
@@ -84,7 +84,14 @@ export default function BeautifulChatPage() {
 
 function Chat() {
   useConfigureSuggestions({
-    suggestions: BRAND_SUGGESTIONS,
+    suggestions: [
+      ...BRAND_SUGGESTIONS,
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
+    ],
     available: "always",
   });
 

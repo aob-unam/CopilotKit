@@ -36,9 +36,15 @@ function MainContent() {
 }
 
 function Suggestions() {
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
-    suggestions: [{ title: "Say hi", message: "Say hi!" }],
+    suggestions: [
+      { title: "Say hi", message: "Say hi!" },
+      { title: "Sidebar hello", message: "hi from the sidebar test" },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
   return null;
 }

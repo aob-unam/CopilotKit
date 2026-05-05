@@ -31,6 +31,14 @@ function DemoContent() {
         message:
           "Plan a quick getaway: pick a destination, check the weather, then suggest 2-3 flights.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

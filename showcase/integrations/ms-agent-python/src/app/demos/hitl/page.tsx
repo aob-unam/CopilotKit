@@ -23,6 +23,9 @@ export default function HitlDemo() {
 }
 
 function DemoContent() {
+  // @region[canonical-e2e-suggestion]
+  // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+  // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
   useConfigureSuggestions({
     suggestions: [
       {
@@ -33,9 +36,14 @@ function DemoContent() {
         title: "Complex plan",
         message: "Please plan a pasta dish in 10 steps.",
       },
+      {
+        title: "Sourcing route",
+        message: "draft a five-stage route for sourcing office greenery",
+      },
     ],
     available: "always",
   });
+  // @endregion[canonical-e2e-suggestion]
 
   useLangGraphInterrupt({
     render: ({ event, resolve }) => (

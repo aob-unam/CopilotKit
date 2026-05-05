@@ -32,6 +32,7 @@ function DemoContent() {
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -49,9 +50,16 @@ function DemoContent() {
         message:
           "Summarize the current state of reusable rockets in 1 polished paragraph, with research and critique.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Research draft",
+        message:
+          "Research the benefits of remote work and draft a one-paragraph summary",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   const agentState = agent.state as SubagentsAgentState | undefined;
   const delegations = agentState?.delegations ?? [];

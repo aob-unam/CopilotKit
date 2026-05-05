@@ -35,6 +35,11 @@ function Chat() {
         title: "Show reasoning",
         message: "show your reasoning step by step",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      {
+        title: "Default reasoning",
+        message: "talk me through your default reasoning on a tricky riddle",
+      },
     ],
     available: "always",
   });

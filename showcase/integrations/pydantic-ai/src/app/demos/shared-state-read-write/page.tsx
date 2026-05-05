@@ -47,8 +47,13 @@ function DemoContent() {
   });
   // @endregion[use-agent-read]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Weekend plan",
+        message: "build me a weekend itinerary based on saved interests",
+      },
       { title: "Greet me", message: "Say hi and introduce yourself." },
       {
         title: "Remember something",

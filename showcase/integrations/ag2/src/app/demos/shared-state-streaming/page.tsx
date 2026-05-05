@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
 
@@ -28,7 +28,15 @@ function DemoContent() {
   //   useInterrupt({ render: ({ event, resolve }) => <Component /> })
 
   useConfigureSuggestions({
-    suggestions: [{ title: "Get started", message: "Hello! What can you do?" }],
+    suggestions: [{ title: "Get started", message: "Hello! What can you do?" },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Stream counter",
+        message: "stream the counter to 5",
+      },
+    ],
   });
 
   return (

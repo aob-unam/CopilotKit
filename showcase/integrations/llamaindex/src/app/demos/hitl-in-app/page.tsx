@@ -50,6 +50,8 @@ type DialogState =
 function Layout() {
   const [dialog, setDialog] = useState<DialogState>({ open: false });
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -62,9 +64,14 @@ function Layout() {
         message:
           "Please downgrade Priya Shah (#12346) to the Starter plan effective next billing cycle.",
       },
+      {
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   useFrontendTool({
     name: "request_user_approval",

@@ -50,6 +50,13 @@ function Chat() {
         title: "Find SFO → JFK",
         message: "Find me a flight from SFO to JFK on United for $289.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Block calendar",
+        message: "block out my tuesday with three meetings and a gym slot",
+      },
     ],
     available: "always",
   });

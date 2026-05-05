@@ -44,8 +44,13 @@ export default function A2UIFixedSchemaDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Block calendar",
+        message: "block out my tuesday with three meetings and a gym slot",
+      },
       {
         title: "Find SFO → JFK",
         message: "Find me a flight from SFO to JFK on United for $289.",

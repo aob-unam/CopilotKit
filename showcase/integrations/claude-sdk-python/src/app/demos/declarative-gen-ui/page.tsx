@@ -51,6 +51,7 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -71,9 +72,15 @@ function Chat() {
         message:
           "Give me a status report on system health — API, database, and background workers.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Show card",
+        message: "render the declarative card",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat agentId="declarative-gen-ui" className="h-full rounded-2xl" />

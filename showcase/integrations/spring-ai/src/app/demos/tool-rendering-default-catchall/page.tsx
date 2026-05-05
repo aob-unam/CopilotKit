@@ -39,6 +39,7 @@ function Chat() {
   useDefaultRenderTool();
   // @endregion[default-catchall-zero-config]
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -52,6 +53,10 @@ function Chat() {
       {
         title: "Revenue report",
         message: "Query the revenue data for Q2.",
+      },
+      {
+        title: "Default catchall",
+        message: "trigger the default catchall renderer for an unmapped tool",
       },
     ],
     available: "always",

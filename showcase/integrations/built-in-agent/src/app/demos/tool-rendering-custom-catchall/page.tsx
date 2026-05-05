@@ -61,6 +61,11 @@ function Demo() {
         title: "Roll a d20",
         message: "Roll a 20-sided die.",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Custom catchall",
+        message: "exercise the custom catchall renderer with an unknown tool",
+      },
     ],
     available: "always",
   });

@@ -71,6 +71,7 @@ function Chat() {
   });
 
   // @region[configure-suggestions]
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -80,6 +81,10 @@ function Chat() {
       {
         title: "Generate sonnet",
         message: "Write a short sonnet about AI.",
+      },
+      {
+        title: "Goldfish name",
+        message: "good name for a goldfish",
       },
     ],
     available: "always",

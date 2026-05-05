@@ -31,6 +31,11 @@ import { PieChart } from "../byoc-json-render/charts/pie-chart";
 
 const AGENT_ID = "agentic_chat";
 
+// @canonical-suggestion-pill
+// Single canonical e2e pill — title + message come straight from
+// showcase/aimock/_canonical-catalog.json. The wording matches a fixture
+// in showcase/aimock/d5-all.json so the local stack renders
+// deterministically without a real LLM call.
 const BRAND_SUGGESTIONS = [
   {
     title: "Plan a 3-day Tokyo trip",
@@ -51,6 +56,10 @@ const BRAND_SUGGESTIONS = [
     title: "Summarize this dashboard",
     message:
       "Summarize the dashboard on the left. What stands out about the bar and pie charts?",
+  },
+  {
+    title: "Pasta night",
+    message: "suggest a vegetarian pasta dinner for four guests",
   },
 ];
 

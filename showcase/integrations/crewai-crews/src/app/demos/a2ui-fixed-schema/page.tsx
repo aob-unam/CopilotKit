@@ -45,11 +45,18 @@ export default function A2UIFixedSchemaDemo() {
 }
 
 function Chat() {
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
         title: "Find SFO → JFK",
         message: "Find me a flight from SFO to JFK on United for $289.",
+      },
+      {
+        title: "Block calendar",
+        message: "block out my tuesday with three meetings and a gym slot",
       },
     ],
     available: "always",

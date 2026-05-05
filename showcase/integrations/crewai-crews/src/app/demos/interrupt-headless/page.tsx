@@ -60,6 +60,9 @@ function Layout() {
   // or cancels from the external popup.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @canonical: pill exercises catalog message — see showcase/aimock/_canonical-catalog.json
+  // Last entry matches the aimock fixture in showcase/aimock/d5-all.json
+  // so the local stack renders deterministically without a real LLM call.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -69,6 +72,10 @@ function Layout() {
       {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+      },
+      {
+        title: "Headless interrupt",
+        message: "trigger the headless interrupt",
       },
     ],
     available: "always",

@@ -131,8 +131,15 @@ export default function OpenGenUiDemo() {
 }
 
 function Chat() {
+  // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
   useConfigureSuggestions({
-    suggestions: minimalSuggestions,
+    suggestions: [
+      ...minimalSuggestions,
+      {
+        title: "Open block",
+        message: "render an open gen-ui element",
+      },
+    ],
     available: "always",
   });
 

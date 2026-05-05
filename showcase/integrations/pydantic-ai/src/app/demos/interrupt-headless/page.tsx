@@ -60,8 +60,13 @@ function Layout() {
   // or cancels from the external popup.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Headless interrupt",
+        message: "trigger the headless interrupt",
+      },
       {
         title: "Book a call with sales",
         message: "Book an intro call with the sales team to discuss pricing.",

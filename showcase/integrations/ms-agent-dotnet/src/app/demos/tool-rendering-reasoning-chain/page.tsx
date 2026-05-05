@@ -166,6 +166,13 @@ function Chat() {
         title: "Sales pipeline",
         message: "Show me the current sales pipeline.",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
     ],
     available: "always",
   });

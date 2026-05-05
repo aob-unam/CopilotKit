@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { CopilotKit } from "@copilotkit/react-core";
 import {
   CopilotChat,
+  CopilotKit,
   useAgent,
   UseAgentUpdate,
   useConfigureSuggestions,
@@ -45,6 +45,13 @@ function DemoContent() {
         title: "Summarize a topic",
         message:
           "Summarize the current state of reusable rockets in 1 polished paragraph, with research and critique.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Research draft",
+        message: "Research the benefits of remote work and draft a one-paragraph summary",
       },
     ],
     available: "always",

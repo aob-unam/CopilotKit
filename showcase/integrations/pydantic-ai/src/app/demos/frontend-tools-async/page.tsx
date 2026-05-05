@@ -129,8 +129,10 @@ function Chat() {
     },
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Async metric", message: "fetch the async metric" },
       {
         title: "Find project-planning notes",
         message: "Find my notes about project planning.",

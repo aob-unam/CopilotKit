@@ -117,6 +117,7 @@ function Chat() {
     },
   });
 
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
       {
@@ -126,6 +127,10 @@ function Chat() {
       {
         title: "Search for 'auth'",
         message: "Search my notes for anything related to auth.",
+      },
+      {
+        title: "Async metric",
+        message: "fetch the async metric",
       },
     ],
     available: "always",

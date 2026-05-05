@@ -49,8 +49,10 @@ export default function DeclarativeGenUIDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      { title: "Show card", message: "render the declarative card" },
       {
         title: "Show a KPI dashboard",
         message:

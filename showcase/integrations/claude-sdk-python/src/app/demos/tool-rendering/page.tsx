@@ -64,6 +64,7 @@ function Chat() {
   });
   // @endregion[render-weather-tool]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -78,9 +79,15 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "How's the weather in Tokyo today?",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Pie chart",
+        message: "Show me a pie chart of revenue by category",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div className="flex justify-center items-center h-full w-full">

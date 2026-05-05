@@ -5,8 +5,8 @@ import {
   useFrontendTool,
   useConfigureSuggestions,
   CopilotChat,
+  CopilotKit,
 } from "@copilotkit/react-core/v2";
-import { CopilotKit } from "@copilotkit/react-core";
 import { z } from "zod";
 
 export default function FrontendToolsDemo() {
@@ -55,6 +55,13 @@ function Chat() {
       {
         title: "Sunset theme",
         message: "Make the background a sunset-themed gradient.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Switch theme",
+        message: "switch theme to dark mode",
       },
     ],
     available: "always",

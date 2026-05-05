@@ -7,8 +7,8 @@ import {
   useAgentContext,
   useConfigureSuggestions,
   CopilotChat,
+  CopilotKit,
 } from "@copilotkit/react-core/v2";
-import { CopilotKit } from "@copilotkit/react-core";
 import { z } from "zod";
 
 export default function AgenticChatDemo() {
@@ -80,6 +80,13 @@ function Chat() {
       {
         title: "Generate sonnet",
         message: "Write a short sonnet about AI.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Goldfish name",
+        message: "good name for a goldfish",
       },
     ],
     available: "always",

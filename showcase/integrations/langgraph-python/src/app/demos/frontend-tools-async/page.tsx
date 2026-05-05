@@ -157,6 +157,8 @@ function Chat() {
         title: "What do I have about reading?",
         message: "Do I have any notes tagged reading?",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      { title: "Async metric", message: "fetch the async metric" },
     ],
     available: "always",
   });

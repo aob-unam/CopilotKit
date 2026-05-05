@@ -128,6 +128,9 @@ function Chat() {
     [],
   );
 
+  // @region[canonical-e2e-suggestion]
+  // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+  // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
   useConfigureSuggestions({
     suggestions: [
       {
@@ -140,9 +143,14 @@ function Chat() {
         title: "Flights + destination weather",
         message: "Find flights from SFO to JFK.",
       },
+      {
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
     ],
     available: "always",
   });
+  // @endregion[canonical-e2e-suggestion]
 
   return (
     <CopilotChat

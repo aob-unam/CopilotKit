@@ -51,6 +51,7 @@ function Chat() {
   // adaptation of the LangGraph `resolve(...)` callback.
   const resolverRef = useRef<((result: PickerResult) => void) | null>(null);
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -61,9 +62,15 @@ function Chat() {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Pause and pick",
+        message: "request the gen-ui interrupt",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   // @region[frontend-promise-handler]
   useFrontendTool({

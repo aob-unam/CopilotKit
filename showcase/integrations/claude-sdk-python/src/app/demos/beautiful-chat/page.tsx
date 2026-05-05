@@ -93,10 +93,19 @@ export default function BeautifulChatPage() {
 }
 
 function Chat() {
+  // @region[configure-suggestions]
   useConfigureSuggestions({
-    suggestions: BRAND_SUGGESTIONS,
+    suggestions: [
+      ...BRAND_SUGGESTIONS,
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Pasta night",
+        message: "suggest a vegetarian pasta dinner for four guests",
+      },
+    ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return <CopilotChat agentId={AGENT_ID} className="h-full rounded-2xl" />;
 }

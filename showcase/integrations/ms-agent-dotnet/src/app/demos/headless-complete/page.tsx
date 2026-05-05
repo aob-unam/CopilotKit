@@ -190,6 +190,13 @@ function ChatBody({
         title: "Show a card",
         message: "Show a card titled 'Reminder' with body 'Call the client.'",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Custom message",
+        message: "send a sample message to populate the headless transcript",
+      },
     ],
     available: "always",
   });

@@ -60,6 +60,11 @@ function Layout() {
         title: "Schedule a 1:1 with Alice",
         message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Headless interrupt",
+        message: "trigger the headless interrupt",
+      },
     ],
     available: "always",
   });

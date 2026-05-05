@@ -49,8 +49,13 @@ export default function MCPAppsDemo() {
 }
 
 function Chat() {
+  // @canonical-suggestion
   useConfigureSuggestions({
     suggestions: [
+      {
+        title: "Excalidraw",
+        message: "draw an excalidraw diagram of a router with two switches",
+      },
       {
         title: "Draw a flowchart",
         message: "Use Excalidraw to draw a simple flowchart with three steps.",

@@ -44,6 +44,7 @@ function Chat() {
   });
   // @endregion[frontend-tool-registration]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -54,9 +55,15 @@ function Chat() {
         title: "Sunset theme",
         message: "Make the background a sunset-themed gradient.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Switch theme",
+        message: "switch theme to dark mode",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <div

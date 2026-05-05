@@ -64,6 +64,11 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "What's the weather in Tokyo?",
       },
+      // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
+      {
+        title: "Custom catchall",
+        message: "exercise the custom catchall renderer with an unknown tool",
+      },
     ],
     available: "always",
   });

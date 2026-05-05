@@ -78,6 +78,11 @@ function Chat() {
         title: "Weather in Tokyo",
         message: "How's the weather in Tokyo today?",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      {
+        title: "Pie chart",
+        message: "Show me a pie chart of revenue by category",
+      },
     ],
     available: "always",
   });

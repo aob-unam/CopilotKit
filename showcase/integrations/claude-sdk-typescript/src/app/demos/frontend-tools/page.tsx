@@ -46,6 +46,7 @@ function Chat() {
   // @endregion[frontend-tool-registration]
   // @endregion[frontend-tool]
 
+  // canonical e2e pill — see showcase/aimock/_canonical-catalog.json
   useConfigureSuggestions({
     suggestions: [
       {
@@ -55,6 +56,10 @@ function Chat() {
       {
         title: "Sunset theme",
         message: "Make the background a sunset-themed gradient.",
+      },
+      {
+        title: "Switch theme",
+        message: "switch theme to dark mode",
       },
     ],
     available: "always",

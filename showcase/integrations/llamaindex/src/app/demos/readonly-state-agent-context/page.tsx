@@ -61,6 +61,8 @@ function DemoContent() {
   });
   // @endregion[use-agent-context-call]
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -71,9 +73,11 @@ function DemoContent() {
         title: "Suggest next steps",
         message: "Based on my recent activity, what should I try next?",
       },
+      { title: "Recall pref", message: "recall the user preference" },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   const toggleActivity = (activity: string) => {
     setRecentActivity((prev) =>

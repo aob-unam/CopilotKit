@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import {
   CopilotChat,
+  CopilotKit,
   useFrontendTool,
   useConfigureSuggestions,
 } from "@copilotkit/react-core/v2";
-import { CopilotKit } from "@copilotkit/react-core";
 import { z } from "zod";
 import { ApprovalDialog, PendingApproval } from "./approval-dialog";
 
@@ -74,6 +74,13 @@ function Layout() {
         title: "Escalate ticket #12347",
         message:
           "Please escalate ticket #12347 to the payments team — Morgan Lee's payment is stuck.",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Refund approval",
+        message: "process a refund for the late delivery ticket",
       },
     ],
     available: "always",

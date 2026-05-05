@@ -47,6 +47,14 @@ function DemoContent() {
         message:
           "Write a 2-paragraph explanation of quantum computing for a curious teenager.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Stream counter",
+        message: "stream the counter to 5",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

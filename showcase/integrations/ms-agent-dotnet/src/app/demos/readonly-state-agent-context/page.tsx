@@ -76,6 +76,13 @@ function DemoContent() {
         message:
           "What time is it in my timezone and what should I do for the next hour?",
       },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Recall pref",
+        message: "recall the user preference",
+      },
     ],
     available: "always",
   });

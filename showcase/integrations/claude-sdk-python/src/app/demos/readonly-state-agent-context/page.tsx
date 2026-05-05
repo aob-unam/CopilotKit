@@ -61,6 +61,7 @@ function DemoContent() {
   });
   // @endregion[use-agent-context-call]
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -76,9 +77,15 @@ function DemoContent() {
         message:
           "What time is it in my timezone and what should I do for the next hour?",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Recall pref",
+        message: "recall the user preference",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   const toggleActivity = (activity: string) => {
     setRecentActivity((prev) =>

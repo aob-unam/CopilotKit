@@ -21,6 +21,8 @@
  */
 
 import React from "react";
+import { BYOC_HASHBROWN_SUGGESTIONS } from "./suggestions";
+
 import {
   CopilotKit,
   CopilotChat,
@@ -31,7 +33,6 @@ import {
   HashBrownDashboard,
   useHashBrownMessageRenderer,
 } from "./hashbrown-renderer";
-import { BYOC_HASHBROWN_SUGGESTIONS } from "./suggestions";
 
 export default function ByocHashbrownDemoPage() {
   return (
@@ -59,11 +60,9 @@ export default function ByocHashbrownDemoPage() {
 }
 
 function ChatBody() {
-  // Pre-seed the composer with canonical prompts that steer the agent toward
-  // hashbrown-shaped output. `useConfigureSuggestions` renders pills inside
-  // the CopilotChat composer; clicking a pill sends its `message` directly.
   useConfigureSuggestions({
-    suggestions: BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
+    suggestions: [
+      ...BYOC_HASHBROWN_SUGGESTIONS.map((s) => ({
       title: s.label,
       message: s.prompt,
       // E2E testid-friendly class — Playwright targets visible text, but we
@@ -72,6 +71,14 @@ function ChatBody() {
         .toLowerCase()
         .replace(/\s+/g, "-")}`,
     })),
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Sales overview",
+        message: "sketch the sales overview with quarterly bars",
+      },
+    ],
     available: "always",
   });
 

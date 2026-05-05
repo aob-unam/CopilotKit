@@ -26,6 +26,14 @@ function Chat() {
         title: "Multi-step",
         message: "Walk me step-by-step through how to deduplicate a JS array.",
       },
+      // @region[canonical-e2e-suggestion]
+      // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+      // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
+      {
+        title: "Default reasoning",
+        message: "talk me through your default reasoning on a tricky riddle",
+      },
+      // @endregion[canonical-e2e-suggestion]
     ],
     available: "always",
   });

@@ -113,6 +113,8 @@ function Chat() {
     },
   });
 
+  // @region[configure-suggestions]
+  // Canonical e2e suggestion — see showcase/aimock/_canonical-catalog.json.
   useConfigureSuggestions({
     suggestions: [
       {
@@ -123,9 +125,11 @@ function Chat() {
         title: "Search for 'auth'",
         message: "Search my notes for anything related to auth.",
       },
+      { title: "Async metric", message: "fetch the async metric" },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

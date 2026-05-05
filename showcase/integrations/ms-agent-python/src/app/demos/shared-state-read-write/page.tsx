@@ -50,6 +50,9 @@ function DemoContent() {
   // @endregion[use-agent-read]
   // @endregion[use-agent]
 
+  // @region[canonical-e2e-suggestion]
+  // Canonical e2e suggestion — single pill keyed to the aimock fixture in
+  // showcase/aimock/d5-all.json (see showcase/aimock/_canonical-catalog.json).
   useConfigureSuggestions({
     suggestions: [
       { title: "Greet me", message: "Say hi and introduce yourself." },
@@ -62,9 +65,14 @@ function DemoContent() {
         title: "Plan a weekend",
         message: "Suggest a weekend plan based on my interests.",
       },
+      {
+        title: "Weekend plan",
+        message: "build me a weekend itinerary based on saved interests",
+      },
     ],
     available: "always",
   });
+  // @endregion[canonical-e2e-suggestion]
 
   const agentState = agent.state as RWAgentState | undefined;
   const preferences = agentState?.preferences ?? INITIAL_PREFERENCES;

@@ -116,6 +116,7 @@ function Chat() {
     [],
   );
 
+  // @region[configure-suggestions]
   useConfigureSuggestions({
     suggestions: [
       {
@@ -128,9 +129,15 @@ function Chat() {
         title: "Flights + destination weather",
         message: "Find flights from SFO to JFK.",
       },
+      // canonical e2e pill — keep last so e2e tests can target it deterministically
+      {
+        title: "Kyoto itinerary",
+        message: "draft a 3-day kyoto itinerary with a 1500 dollar budget",
+      },
     ],
     available: "always",
   });
+  // @endregion[configure-suggestions]
 
   return (
     <CopilotChat

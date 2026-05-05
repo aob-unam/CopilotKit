@@ -42,6 +42,11 @@ function Chat() {
         title: "Complex plan",
         message: "Please build a plan to make pizza in 10 steps.",
       },
+      // canonical-suggestion-pill (showcase/aimock/_canonical-catalog.json)
+      {
+        title: "Launch outline",
+        message: "lay out a five-stage launch outline for our beta product",
+      },
     ],
     available: "always",
   });

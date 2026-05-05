@@ -5,8 +5,8 @@ import {
   useFrontendTool,
   useConfigureSuggestions,
   CopilotChat,
+  CopilotKit,
 } from "@copilotkit/react-core/v2";
-import { CopilotKit } from "@copilotkit/react-core";
 import { z } from "zod";
 import { NotesCard, type Note } from "./notes-card";
 
@@ -156,6 +156,13 @@ function Chat() {
       {
         title: "What do I have about reading?",
         message: "Do I have any notes tagged reading?",
+      },
+      {
+        // @canonical-suggestion-pill
+        // Canonical e2e pill — title/message resolve to a fixture in
+        // showcase/aimock/_canonical-catalog.json.
+        title: "Async metric",
+        message: "fetch the async metric",
       },
     ],
     available: "always",
