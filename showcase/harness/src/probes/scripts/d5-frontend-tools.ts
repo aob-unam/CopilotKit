@@ -32,10 +32,8 @@
  * dismiss timing race that beautiful-chat probes documented.
  */
 
-import {
-  registerD5Script,
-  type D5BuildContext,
-} from "../helpers/d5-registry.js";
+import { registerD5Script } from "../helpers/d5-registry.js";
+import type { D5BuildContext } from "../helpers/d5-registry.js";
 import type { ConversationTurn, Page } from "../helpers/conversation-runner.js";
 import {
   FIRST_SIGNAL_TIMEOUT_MS,
@@ -62,19 +60,20 @@ export const FRONTEND_TOOL_PILLS = [
   },
 ] as const;
 
-/** Per-pill keyword families. The agent's gradient string is free-form
- *  CSS, but a real LLM (and our fixtures) consistently mention at least
- *  ONE color name from each family. Matching against ANY token in the
- *  family is robust to wording drift while still catching a regression
- *  that returns the same gradient for every pill.
+/** Per-pill hint families. Color-name keywords cover wording drift
+ *  when the response narrates the gradient ("a sunset orange…") while
+ *  full 6-digit hex codes pin the exact fixture output for the
+ *  hex-only case (the deterministic d5 fixtures emit pure hex with
+ *  no narration, e.g. `linear-gradient(135deg, #ff7e5f 0%, #feb47b
+ *  50%, #ff6b6b 100%)`).
  *
- *  IMPORTANT: keep these to color-name keywords ONLY (no naked hex
- *  prefixes like `"#0"` or `"#ff"`). Naked hex prefixes accidentally
- *  cross-match across families (e.g. cosmic's `#1e3a8a` matches a
- *  hypothetical forest prefix `"#1"`), letting a regression that
- *  returns the same gradient for every pill silently pass. If a hex
- *  signal is ever required, use a FULL 6-digit code drawn from the
- *  actual fixture rather than a 1-2 character prefix. */
+ *  IMPORTANT: never use naked hex prefixes like `"#0"` or `"#ff"`.
+ *  Short prefixes accidentally cross-match across families (e.g.
+ *  cosmic's `#1e3a8a` matches a hypothetical forest prefix `"#1"`),
+ *  letting a regression that returns the same gradient for every pill
+ *  silently pass. The 6-digit hex codes here are the literal values
+ *  from the corresponding fixture pill — adding/removing a fixture
+ *  color requires updating the matching family entry in lock-step. */
 export const PILL_GRADIENT_HINTS: Record<string, readonly string[]> = {
   sunset: [
     "sunset",
@@ -85,8 +84,21 @@ export const PILL_GRADIENT_HINTS: Record<string, readonly string[]> = {
     "amber",
     "coral",
     "peach",
+    "#ff7e5f",
+    "#feb47b",
+    "#ff6b6b",
   ],
-  forest: ["forest", "green", "emerald", "lime", "olive", "teal"],
+  forest: [
+    "forest",
+    "green",
+    "emerald",
+    "lime",
+    "olive",
+    "teal",
+    "#0a3d2e",
+    "#166534",
+    "#059669",
+  ],
   cosmic: [
     "cosmic",
     "space",
@@ -96,8 +108,67 @@ export const PILL_GRADIENT_HINTS: Record<string, readonly string[]> = {
     "violet",
     "indigo",
     "fuchsia",
+    "#1e3a8a",
+    "#6b21a8",
+    "#9333ea",
   ],
 } as const;
+
+/** Per-pill RGB-channel-dominance test for hex codes parsed out of the
+ *  gradient. The substring hint list above pins the fixture/aimock
+ *  output deterministically; this dominance check is the fallback for
+ *  real-LLM nondeterminism, where the model emits any chromatic-family
+ *  hex (e.g. forest as `#005f00 / #4caf50`) that the fixed substring
+ *  list can't enumerate. A green hex always satisfies G > R AND G > B
+ *  regardless of which exact green; sunset/cosmic mirror that on R/B.
+ *
+ *  The check requires the channel separation to clear MIN_DELTA so a
+ *  near-grey color like `#777` (R≈G≈B) doesn't accidentally satisfy
+ *  every family. MIN_VALUE filters out near-black so a single-channel
+ *  black-ish swatch (e.g. `#020000`) doesn't pass as red.
+ */
+const MIN_DOMINANCE_DELTA = 24;
+const MIN_DOMINANT_VALUE = 64;
+const PILL_HEX_DOMINANCE: Record<
+  string,
+  (rgb: { r: number; g: number; b: number }) => boolean
+> = {
+  sunset: ({ r, g, b }) =>
+    r >= MIN_DOMINANT_VALUE &&
+    r - g >= MIN_DOMINANCE_DELTA &&
+    r - b >= MIN_DOMINANCE_DELTA,
+  forest: ({ r, g, b }) =>
+    g >= MIN_DOMINANT_VALUE &&
+    g - r >= MIN_DOMINANCE_DELTA &&
+    g - b >= MIN_DOMINANCE_DELTA,
+  // Cosmic accepts navy (B dominant) AND purple/magenta (B and R both
+  // beat G — the `#9333ea` / `#6b21a8` family) — both are valid
+  // "cosmic" outputs in the wild.
+  cosmic: ({ r, g, b }) => {
+    const navy = b >= MIN_DOMINANT_VALUE && b - g >= MIN_DOMINANCE_DELTA;
+    const purple =
+      b >= MIN_DOMINANT_VALUE &&
+      r >= MIN_DOMINANT_VALUE &&
+      b - g >= MIN_DOMINANCE_DELTA &&
+      r - g >= MIN_DOMINANCE_DELTA;
+    return navy || purple;
+  },
+};
+
+/** Extract every 6-digit hex code from a CSS string and return them as
+ *  RGB triples. 3-digit shorthand (`#0f0`) is intentionally not
+ *  expanded — every gradient the demo emits uses 6-digit codes. */
+function parseHexes(css: string): { r: number; g: number; b: number }[] {
+  const matches = css.match(/#([0-9a-f]{6})/gi) ?? [];
+  return matches.map((hex) => {
+    const v = hex.slice(1);
+    return {
+      r: parseInt(v.slice(0, 2), 16),
+      g: parseInt(v.slice(2, 4), 16),
+      b: parseInt(v.slice(4, 6), 16),
+    };
+  });
+}
 
 /** Read the live background CSS off the testid'd container. */
 async function readBackgroundCss(page: Page): Promise<string> {
@@ -159,10 +230,14 @@ export function buildPillAssertion(
       pillTag,
     );
     const lower = next.toLowerCase();
-    const matched = hints.some((h) => lower.includes(h));
-    if (!matched) {
+    const wordOrFixtureHexMatch = hints.some((h) => lower.includes(h));
+    const dominance = PILL_HEX_DOMINANCE[pillTag];
+    const hexes = parseHexes(next);
+    const dominanceMatch =
+      dominance !== undefined && hexes.some((rgb) => dominance(rgb));
+    if (!wordOrFixtureHexMatch && !dominanceMatch) {
       throw new Error(
-        `frontend-tools-${pillTag}: background "${next.slice(0, 200)}" does not contain any expected ${pillTag} hint (any of ${hints.join(", ")})`,
+        `frontend-tools-${pillTag}: background "${next.slice(0, 200)}" does not contain any expected ${pillTag} hint (words/fixture-hex: ${hints.join(", ")}; no parsed hex satisfied ${pillTag} channel-dominance either)`,
       );
     }
     baselineRef.current = next;
