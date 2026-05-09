@@ -10,7 +10,6 @@ beforeEach(() => {
   HTMLElement.prototype.scrollTo = vi.fn();
 });
 
-// Wrapper to provide required context (same pattern as CopilotChatView.slots.e2e.test.tsx)
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <CopilotKitProvider>
     <CopilotChatConfigurationProvider threadId="test-thread">
@@ -24,10 +23,6 @@ const sampleMessages = [
   { id: "2", role: "assistant" as const, content: "Hi there!" },
 ];
 
-// Wait for the ScrollView's `hasMounted` useEffect to flip — the pre-mount
-// fallback render does not include the message list, so a findBy on the
-// message list is a reliable "mount is done" signal. Without this gate,
-// absence assertions pass vacuously against the pre-mount render.
 async function waitForMount(screen: {
   findByTestId: (id: string) => Promise<HTMLElement>;
 }) {

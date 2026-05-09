@@ -8,6 +8,18 @@ export type UsePinToSendOptions = {
   topOffset?: number;
 };
 
+// Anchors the most recent user message at `topOffset` from the viewport top
+// when a new message is sent and keeps it there as later content (assistant
+// response, suggestions, late-arriving tool calls) reflows the layout.
+//
+// Approach: a sibling spacer below `contentRef` extends `scrollHeight` by
+// exactly the amount needed for the bubble to reach `topOffset`, then a
+// ResizeObserver shrinks it as natural content fills the gap. The spacer
+// lives *outside* `contentRef` so any custom layout inside (e.g. flex
+// containers that push suggestions to the bottom of the message area) is
+// preserved verbatim. We also re-issue the scroll-to-top whenever
+// `contentRef` resizes (until the user scrolls), so suggestions appearing
+// after generation don't leave the bubble drifting away from the top.
 export function usePinToSend({
   scrollRef,
   contentRef,
@@ -37,50 +49,90 @@ export function usePinToSend({
     );
     if (!targetEl) return;
 
-    // The target message's element has a top padding (e.g. `pt-10`) that
-    // creates breathing room above the visible bubble. When we "anchor at
-    // the top", we mean anchor the *bubble*, not the element's padded box.
-    // So we scroll past the padding (it goes above the viewport, hiding
-    // whatever was above the element too — including the previous message's
-    // trailing copy button).
+    // The user-message element has a top padding (`pt-10`) that creates
+    // breathing room above the visible bubble. We anchor the *bubble* — the
+    // padding scrolls off-screen above the viewport.
     const viewportHeight = scrollEl.clientHeight;
-    const userMessageHeight = targetEl.getBoundingClientRect().height;
     const paddingTop = parseFloat(getComputedStyle(targetEl).paddingTop) || 0;
-    const bubbleHeight = Math.max(0, userMessageHeight - paddingTop);
-    const spacerHeight = Math.max(0, viewportHeight - bubbleHeight - topOffset);
 
-    spacerEl.style.height = `${spacerHeight}px`;
-    currentSpacerHeightRef.current = spacerHeight;
+    // Required scrollHeight to land the bubble at `topOffset`. Includes
+    // `paddingTop` because the bubble sits paddingTop pixels below the
+    // element's top edge.
+    const computeRequired = () => {
+      const userMsgOffset = computeOffsetTop(targetEl, scrollEl);
+      return userMsgOffset + paddingTop + viewportHeight - topOffset;
+    };
 
-    const raf = requestAnimationFrame(() => {
-      // Scroll so the BUBBLE is `topOffset` from the viewport top — the
-      // padding above the bubble ends up scrolled off-screen.
+    // The spacer is a sibling of `contentRef` inside `scrollRef`. So
+    // scrollHeight = contentRef.height + spacer.height. We size the spacer
+    // to make up the gap between the natural content height and the
+    // required scrollHeight — no over-allocation, no double-counting of the
+    // input-overlay paddingBottom that already lives inside `contentRef`.
+    const computeSpacer = () => {
+      const required = computeRequired();
+      const contentHeight = contentEl.getBoundingClientRect().height;
+      return Math.max(0, required - contentHeight);
+    };
+
+    const initialSpacer = computeSpacer();
+    spacerEl.style.height = `${initialSpacer}px`;
+    currentSpacerHeightRef.current = initialSpacer;
+
+    // Track user-initiated scrolls via wheel/touch/keyboard so we know when
+    // to stop re-anchoring. The browser's `scroll` event also fires for our
+    // own programmatic `scrollTo`, so we listen to input events instead.
+    let userScrolled = false;
+    const markScrolled = () => {
+      userScrolled = true;
+    };
+    scrollEl.addEventListener("wheel", markScrolled, { passive: true });
+    scrollEl.addEventListener("touchmove", markScrolled, { passive: true });
+    const onKey = (e: KeyboardEvent) => {
+      const navKeys = [
+        "ArrowUp",
+        "ArrowDown",
+        "PageUp",
+        "PageDown",
+        "Home",
+        "End",
+        " ",
+      ];
+      if (navKeys.includes(e.key)) userScrolled = true;
+    };
+    scrollEl.addEventListener("keydown", onKey);
+
+    const reanchor = (behavior: ScrollBehavior) => {
       const targetTop =
         computeOffsetTop(targetEl, scrollEl) + paddingTop - topOffset;
-      scrollEl.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
-    });
+      scrollEl.scrollTo({ top: Math.max(0, targetTop), behavior });
+    };
 
-    // Shrink-only ResizeObserver: as the assistant response grows below the
-    // anchored user message, collapse the spacer by the same amount so total
-    // scrollable space below the bubble stays constant (and the bubble stays
-    // pinned). Never grow the spacer after initial sizing.
+    const raf = requestAnimationFrame(() => reanchor("smooth"));
+
+    // As `contentRef` reflows (response streaming, suggestions appearing,
+    // toolbar showing on generation end, etc.) two things can happen:
+    //   1. Natural content grows past the spacer, making the spacer
+    //      irrelevant — shrink it so we don't lock in extra scroll area.
+    //   2. The bubble's offset within `scrollEl` shifts (e.g. an earlier
+    //      message reflows, or the suggestion area pushes the bubble up).
+    //      Re-anchor to keep the bubble at `topOffset`.
     const ro = new ResizeObserver(() => {
       if (!contentEl || !spacerEl || !scrollEl) return;
-      const contentHeight = contentEl.getBoundingClientRect().height;
-      const targetOffsetWithinContent = computeOffsetTop(targetEl, contentEl);
-      const consumedBelow =
-        contentHeight - targetOffsetWithinContent - userMessageHeight;
-      const remaining = Math.max(0, spacerHeight - consumedBelow);
-      if (remaining < currentSpacerHeightRef.current) {
-        spacerEl.style.height = `${remaining}px`;
-        currentSpacerHeightRef.current = remaining;
+      const newSpacer = computeSpacer();
+      if (newSpacer < currentSpacerHeightRef.current) {
+        spacerEl.style.height = `${newSpacer}px`;
+        currentSpacerHeightRef.current = newSpacer;
       }
+      if (!userScrolled) reanchor("auto");
     });
     ro.observe(contentEl);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      scrollEl.removeEventListener("wheel", markScrolled);
+      scrollEl.removeEventListener("touchmove", markScrolled);
+      scrollEl.removeEventListener("keydown", onKey);
     };
   }, [id, sendNonce, scrollRef, contentRef, spacerRef, topOffset]);
 }
